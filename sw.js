@@ -1,5 +1,8 @@
 /* ProSmart WiFi Planner service worker: caches the app shell so the planner opens offline. */
-const CACHE = 'prosmart-wifi-v1';
+// Each build registers this worker with its own ?b= stamp, so a new build gets a
+// fresh cache and the previous one is deleted on activate.
+const BUILD = new URL(self.location.href).searchParams.get('b') || 'v1';
+const CACHE = `prosmart-wifi-${BUILD}`;
 const SHELL = [
   './',
   './index.html',
